@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+NodeJS/
+项目运行与结构说明.md

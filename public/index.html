@@ -1,0 +1,93 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>English Interpreter App</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>English Interpreter</h1>
+      <p id="modeHint" class="hint">
+        Speak in English, the AI will answer automatically, and read it aloud.
+      </p>
+
+      <section id="chat" class="chat" aria-live="polite"></section>
+
+      <div class="input-row">
+        <input
+          id="messageInput"
+          type="text"
+          placeholder="Type or speak in English..."
+          autocomplete="off"
+        />
+        <button id="sendBtn" type="button">Send</button>
+      </div>
+
+      <div class="controls">
+        <label for="modeSelect">Mode</label>
+        <select id="modeSelect">
+          <option value="chat">Conversation</option>
+          <option value="interpret">Turn-by-turn EN ⇄ ZH</option>
+        </select>
+
+        <label for="asrModeSelect">Recognition</label>
+        <select id="asrModeSelect">
+          <option value="browser" selected>Edge/Browser STT (Fast)</option>
+          <option value="server">AI Backend STT</option>
+        </select>
+
+        <button id="micBtn" type="button">Start Speaking</button>
+
+        <label for="modelSelect">Translate model</label>
+        <select id="modelSelect">
+          <option value="">Loading...</option>
+        </select>
+
+        <label for="asrModelSelect">Ear AI model</label>
+        <select id="asrModelSelect">
+          <option value="">Auto (server default)</option>
+        </select>
+
+        <label for="langSelect">Input language</label>
+        <select id="langSelect">
+          <option value="en-US">English (US)</option>
+          <option value="en-GB">English (UK)</option>
+          <option value="zh-CN">Chinese (Test)</option>
+        </select>
+
+        <label for="micSelect">Input device</label>
+        <select id="micSelect"></select>
+        <button id="refreshMicBtn" type="button">Refresh Mics</button>
+
+        <label>
+          <input id="autoSpeakToggle" type="checkbox" checked />
+          Auto voice reply
+        </label>
+
+        <label for="zhVoiceSelect">Chinese voice</label>
+        <select id="zhVoiceSelect">
+          <option value="">Auto natural</option>
+        </select>
+
+        <label for="enVoiceSelect">English voice</label>
+        <select id="enVoiceSelect">
+          <option value="">Auto natural</option>
+        </select>
+      </div>
+
+      <div class="meter-wrap" aria-label="Microphone input level">
+        <span class="meter-label">Mic level</span>
+        <div class="meter-track">
+          <div id="micLevelBar" class="meter-fill"></div>
+        </div>
+        <span id="micLevelText" class="meter-value">0%</span>
+      </div>
+
+      <p id="status" class="status">Ready.</p>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
